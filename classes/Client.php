@@ -1,16 +1,16 @@
 <?php
 class client{
-    private $id_client;
-    private $nom;
-    private $prenom;
-    private $email;
-    private $tele;
-    private $ville;
-    private $date_permis;
-    private $source;
-    private $remarque;
+    private string $id_client;
+    private string $nom;
+    private string $prenom;
+    private string $tele;
+    private ?string $email;
+    private ?string $ville;
+    private ?string $date_permis;
+    private ?string $source;
+    private ?string $remarque;
 
-    public function  __construct($id_client,$nom,$prenom,$tele,$email=null,$ville=null,$date_permis=null,$source=null,$remarque=null){
+    public function  __construct(string $id_client,string $nom,string $prenom,string $tele,?string $email = null,?string $ville = null,?string $date_permis = null,?string $source = null,?string $remarque = null){
 
         if (strlen($nom) < 2 || strlen($nom) > 40)  {
         throw new Exception('Le nom doit contenir entre 2 et 40 caractères');                }
